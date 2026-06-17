@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Satellite Tracker 3D — 人工衛星リアルタイム可視化</title>
+<link rel="stylesheet" href="style.css">
+<!-- SGP4 軌道伝播ライブラリ（UMD・グローバル `satellite`） -->
+<script src="https://cdn.jsdelivr.net/npm/satellite.js@5.0.0/dist/satellite.min.js"></script>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.164.1/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body>
+
+<div id="hud">
+  <h1>🛰 Satellite Tracker 3D</h1>
+  <div class="row">
+    <label for="group">グループ</label>
+    <select id="group"></select>
+  </div>
+  <div class="row">
+    <input id="search" type="text" placeholder="衛星名で検索して Enter（例: ISS）">
+  </div>
+  <div id="count">—</div>
+  <div id="status">読み込み中…</div>
+  <div class="legend">
+    <span><i style="background:#2ee6ff"></i>LEO（〜2,000km）</span>
+    <span><i style="background:#ffd64f"></i>MEO</span>
+    <span><i style="background:#ff7342"></i>GEO以遠</span>
+  </div>
+  <div class="hint">ドラッグ: 回転 ／ ホイール: ズーム ／ クリック: 衛星を選択</div>
+</div>
+
+<div id="info-panel" class="hidden">
+  <button id="info-close" title="閉じる">×</button>
+  <h2 id="i-name">—</h2>
+  <dl>
+    <dt>NORAD ID</dt><dd id="i-norad">—</dd>
+    <dt>緯度</dt><dd id="i-lat">—</dd>
+    <dt>経度</dt><dd id="i-lon">—</dd>
+    <dt>高度</dt><dd id="i-alt">—</dd>
+    <dt>速度</dt><dd id="i-speed">—</dd>
+    <dt>軌道周期</dt><dd id="i-period">—</dd>
+    <dt>軌道傾斜角</dt><dd id="i-incl">—</dd>
+  </dl>
+</div>
+
+<div id="time-bar">
+  <span id="clock">—</span>
+  <button id="btn-pause" title="一時停止 / 再開">⏸</button>
+  <button data-speed="1" class="active">1×</button>
+  <button data-speed="60">60×</button>
+  <button data-speed="600">600×</button>
+  <button data-speed="3600">3600×</button>
+  <button id="btn-now">現在時刻</button>
+</div>
+
+<div id="tooltip" class="hidden"></div>
+
+<script type="module" src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,113 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  width: 100%; height: 100%;
+  overflow: hidden;
+  background: #04060f;
+  color: #dfe7f5;
+  font-family: "Segoe UI", "Yu Gothic UI", "Hiragino Sans", sans-serif;
+  font-size: 14px;
+}
+
+canvas { display: block; }
+
+.hidden { display: none !important; }
+
+/* ---------- 左上 HUD ---------- */
+#hud {
+  position: fixed; top: 16px; left: 16px; z-index: 10;
+  width: 290px;
+  padding: 14px 16px;
+  background: rgba(8, 14, 30, 0.72);
+  border: 1px solid rgba(120, 160, 255, 0.18);
+  border-radius: 12px;
+  backdrop-filter: blur(8px);
+}
+#hud h1 { font-size: 17px; font-weight: 600; margin-bottom: 12px; letter-spacing: .5px; }
+#hud .row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+#hud label { color: #9fb2d8; white-space: nowrap; }
+
+#group, #search {
+  flex: 1; width: 100%;
+  padding: 6px 8px;
+  background: rgba(20, 30, 55, 0.9);
+  color: #dfe7f5;
+  border: 1px solid rgba(120, 160, 255, 0.25);
+  border-radius: 6px;
+  outline: none;
+  font-size: 13px;
+}
+#search:focus, #group:focus { border-color: #5b8cff; }
+
+#count { margin-top: 6px; color: #8fd8ff; font-size: 13px; }
+#status { margin-top: 4px; min-height: 18px; color: #ffd27a; font-size: 12px; }
+
+.legend { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 8px; font-size: 11px; color: #aab8d8; }
+.legend i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 4px; }
+
+.hint { margin-top: 8px; font-size: 11px; color: #6c7da3; }
+
+/* ---------- 右側 情報パネル ---------- */
+#info-panel {
+  position: fixed; top: 16px; right: 16px; z-index: 10;
+  width: 260px;
+  padding: 14px 16px;
+  background: rgba(8, 14, 30, 0.78);
+  border: 1px solid rgba(120, 160, 255, 0.22);
+  border-radius: 12px;
+  backdrop-filter: blur(8px);
+}
+#info-panel h2 { font-size: 15px; margin-bottom: 10px; padding-right: 22px; color: #aee6ff; word-break: break-all; }
+#info-panel dl { display: grid; grid-template-columns: auto 1fr; gap: 5px 12px; font-size: 13px; }
+#info-panel dt { color: #8fa0c5; }
+#info-panel dd { text-align: right; font-variant-numeric: tabular-nums; }
+#info-close {
+  position: absolute; top: 8px; right: 10px;
+  background: none; border: none; color: #8fa0c5;
+  font-size: 18px; cursor: pointer; line-height: 1;
+}
+#info-close:hover { color: #fff; }
+
+/* ---------- 下部 時刻バー ---------- */
+#time-bar {
+  position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 10;
+  display: flex; align-items: center; gap: 6px;
+  padding: 8px 14px;
+  background: rgba(8, 14, 30, 0.72);
+  border: 1px solid rgba(120, 160, 255, 0.18);
+  border-radius: 999px;
+  backdrop-filter: blur(8px);
+  white-space: nowrap;
+}
+#clock {
+  font-family: Consolas, "Cascadia Mono", monospace;
+  font-size: 13px; color: #bfe0ff; margin-right: 8px;
+}
+#time-bar button {
+  padding: 4px 10px;
+  background: rgba(30, 45, 80, 0.85);
+  color: #c6d4f2;
+  border: 1px solid rgba(120, 160, 255, 0.22);
+  border-radius: 999px;
+  font-size: 12px;
+  cursor: pointer;
+}
+#time-bar button:hover { background: rgba(50, 75, 130, 0.9); }
+#time-bar button.active { background: #2f64d8; color: #fff; border-color: #5b8cff; }
+
+/* ---------- ツールチップ ---------- */
+#tooltip {
+  position: fixed; z-index: 20;
+  padding: 3px 8px;
+  background: rgba(10, 18, 38, 0.92);
+  border: 1px solid rgba(140, 180, 255, 0.4);
+  border-radius: 6px;
+  font-size: 12px;
+  pointer-events: none;
+  color: #d8ecff;
+}
+
+@media (max-width: 640px) {
+  #hud { width: calc(100% - 32px); }
+  #info-panel { top: auto; bottom: 76px; right: 16px; }
+}
